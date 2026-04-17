@@ -1,0 +1,24 @@
+Com todas as informações passadas e todos os erros corrigidos gere novamente o projeto seguindo os passos:
+
+1 - Gere o projeto backend com o nome do projeto backend
+	- Crie todos os arquivos necessários para que o projeto rode normalmente
+	- Adicione o jwt para autenticação do usuário
+	- Crie os dados das finanças em um arquivo separado com no máximo 10 registros
+	- Crie um passo a passo de como criar o projeto e os arquivos necessários
+
+2 - Gere o projeto frontend com o nome do projeto frontend
+	- Crie todos os arquivos necessários para que o projeto rode normalmente
+	- Crie o arquivo de login do usuário utilizando shadcn
+		a - Se o usuário entrar com dados validos redirecionar para o dashboard
+		b - Se o usuário entrar com dados invalidos eu quero mostre uma mensagem utilizando algum componente do shadcn mostra que as informações estão erradas.
+	- Crie o arquivo de dashboard com as informações vindo do backend via api
+		a - No dashboardeu quero um botão para sair e voltar a tela de login
+		
+3 - O projeto deve trabalhar com rotas
+
+4 - Crie todo passo a passo necessário para criar o projeto descrito acima
+
+5 - Configure todo o projeto de maneira que eu consiga debugá-lo 
+	- Crie um passo a passo pra fazer isto utilizando o visual code
+
+	

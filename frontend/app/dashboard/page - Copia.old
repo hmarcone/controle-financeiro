@@ -1,0 +1,51 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+
+// 1. Definição da Interface (Resolve o erro do ESLint 'any')
+interface FinanceItem {
+  id: number;
+  description: string;
+  value: number;
+  type: 'income' | 'outcome';
+  date: string;
+}
+
+export default async function Dashboard() {
+  const token = (await cookies()).get("session_token")?.value;
+  if (!token) redirect("/login");
+
+  const res = await fetch("http://localhost:5000/api/finances", {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  const finances = await res.json();
+
+  async function logout() {
+    "use server";
+    (await cookies()).delete("session_token");
+    redirect("/login");
+  }
+
+  return (
+    <div className="p-10 space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold">Meus Lançamentos</h1>
+        <form action={logout}><Button variant="outline">Sair</Button></form>
+      </div>
+      <div className="grid gap-4">
+        {finances.map((item: FinanceItem) => (
+          <Card key={item.id}>
+            <CardContent className="flex justify-between p-4">
+              <span>{item.description} ({item.date})</span>
+              <span className={item.type === 'income' ? 'text-green-600' : 'text-red-600'}>
+                {item.type === 'income' ? '+' : '-'} R$ {item.value}
+              </span>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

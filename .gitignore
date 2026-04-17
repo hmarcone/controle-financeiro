@@ -1,0 +1,17 @@
+# Pastas de dependências
+**/node_modules/
+
+# Pastas de build
+**/dist/
+**/.next/
+**/out/
+
+# Arquivos de ambiente e logs
+.env
+.env.local
+*.log
+npm-debug.log*
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
